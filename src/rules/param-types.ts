@@ -63,7 +63,11 @@ export default util.createRule<Options, MessageIds>({
 
     return {
       ImportSpecifier(node: TSESTree.ImportSpecifier) {
-        imported.add(node.imported.name);
+        imported.add(
+          node.imported.type === 'Identifier'
+            ? node.imported.name
+            : String(node.imported.value),
+        );
       },
 
       FunctionDeclaration(node: TSESTree.FunctionDeclaration) {

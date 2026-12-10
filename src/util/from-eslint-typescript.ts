@@ -7,7 +7,10 @@ import {
   TSESTree,
 } from '@typescript-eslint/utils';
 
-export const createRule = ESLintUtils.RuleCreator((name) => name);
+export const createRule = ESLintUtils.RuleCreator<{
+  requiresTypeChecking?: boolean;
+  extendsBaseRule?: boolean | string;
+}>((name) => name);
 
 export function isAwaitExpression(
   node: TSESTree.Node | undefined | null,
